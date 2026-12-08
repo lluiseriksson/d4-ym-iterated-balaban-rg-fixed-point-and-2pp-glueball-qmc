@@ -1,0 +1,28 @@
+'D4IteratedBalabanRGAndTensorGlueball.thm01_q0_optical_projector_and_geometric_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D4IteratedBalabanRGAndTensorGlueball.thm02_b4_256_coset_gaussian_phase_and_cayley_hamilton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D4IteratedBalabanRGAndTensorGlueball.thm03_exact_b4_d4_rg_quartic_poly_and_perfect_alpha' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D4IteratedBalabanRGAndTensorGlueball.thm04_exact_z4_b4_poly_and_polarization_splitting_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D4IteratedBalabanRGAndTensorGlueball.thm05_all_scale_b2n_face_center_spectral_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D4IteratedBalabanRGAndTensorGlueball.thm06_all_sun_one_loop_tadpole_and_hsq_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D4IteratedBalabanRGAndTensorGlueball.thm07_exact_oh48_character_table_and_fcc_loop_decompositions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D4IteratedBalabanRGAndTensorGlueball.thm08_exact_oh_glueball_projectors_and_quadrupole_decoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D4IteratedBalabanRGAndTensorGlueball.thm09_b4_balaban_fluctuation_gap_dominance_enclosures' does not depend on any axioms
+'D4IteratedBalabanRGAndTensorGlueball.thm10_master_cycle14_all_verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

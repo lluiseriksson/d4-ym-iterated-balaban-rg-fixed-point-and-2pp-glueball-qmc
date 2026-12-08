@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{microtype}
+\usepackage{xurl}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Hord}{H_{\mathrm{ord}}}
+\newcommand{\Hsq}{H_{\mathrm{sq}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ReTr}{\operatorname{Re}\operatorname{Tr}}
+
+\title{\textbf{Exact Multi-Step ($b=4$) Balaban RG Effective Action and Fluctuation Gap, All-Scale $b=2^n$ Spectral Dominance, Acoustic/Optical One-Loop Tadpole Decomposition, Exact $O_h$ Planar $2^{++}$ Glueball Algebra, and Non-Perturbative $L=8$ $\mathrm{SU}(3)$ QMC on Four-Dimensional $D_4$}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, Eriksson Frontier Science Lab (\texttt{AIRR.SCIENCE})\\
+\small Sovereign Record ID: \texttt{ARR-2026-2VBGTMYR9T8PPBB5}}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish seven exact, computer-certified theorems governing multi-step Balaban renormalization-group (RG) blocking, all-scale Brillouin-zone spectral ceilings, one-loop tadpole renormalization, and three-dimensional spatial face-centered-cubic (FCC) tensor-glueball representation theory for four-dimensional $\mathrm{SU}(N)$ lattice Yang--Mills theory on the root lattice $D_4$, paired with non-perturbative wrap-free $L=8$ four-dimensional $\mathrm{SU}(3)$ Monte Carlo simulations. First, we prove that the zero-momentum $W(F_4)$-covariant Balaban blocking matrix satisfies the exact spectral projector law $Q_{\alpha,0}(0)=P_{\mathrm{ac}}+(1-\frac{3\alpha}{4})P_{\mathrm{opt}}$, identifying the unique single-step optical annihilator $\alpha_{\mathrm{opt}}^*=4/3$ and proving exponential optical contraction $(1-\frac{3\alpha}{4})^n\to 0$ across $\alpha\in(0,8/3)$. Second, summing all $256$ dual cosets of $D_4^*/4D_4^*$ via exact Gaussian-rational ($\QQ(i)$) Cayley--Hamilton pseudoinverses, we derive the closed-form two-step ($b=4$) RG effective-action quartic polynomial $c_{4,k}^{(b=4),D_4}(\alpha)=-(129129\alpha^4-695352\alpha^3+1560054\alpha^2-1862136\alpha+778648)/1225728$, proving exact $(\alpha-2)^2$ and $(\alpha-1)^2$ orbit factorizations, strict monotonicity on $[0,1]$, and a unique convex $b=4$ $O(a^2)$-perfect weight $\alpha_{\mathrm{perf}}^{(b=4)*}\in(0.7650,0.7651)$ ($\approx 0.76503150$) achieving $O(\|k\|^4)$ convergence across $24$ four-dimensional directions (empirical slope $3.996$) with $35{,}885\times$ smaller polarization splitting than $\ZZ^4$ at $\|k\|=0.04$. By contrast, we prove that $\ZZ^4$ suffers an $\alpha$-independent polarization-splitting growth law $\Delta_{\mathrm{pol}}^{(b=2^n),\ZZ^4}(\alpha)=\frac{1}{24}(1-4^{-n})\to\frac{1}{24}$ ($1/32$ at $b=2$, $5/128$ at $b=4$). Third, we prove an exact all-scale ($b=2^n$, all $n\ge 1$) face-center spectral dominance theorem $\widehat{\lambda}_{\mathrm{ac}}^{D_4}(\pi/b)=9-3\sqrt{5+4\cos(\pi/b)}>2-2\cos(\pi/b)\iff 4(1-\cos\frac{\pi}{b})^2>0$, specializing to $49>45$ ($b=2$) and $36>32$ ($b=4$), alongside exact rational $b=4$ ($256$-site) Balaban $p=0$ block-mode gap enclosures certifying strict $D_4>\ZZ^4$ dominance at straight blocking $\alpha=0$ ($+19.4\%$ equal-$a$, $+68.9\%$ equal-$V_{\mathrm{site}}$) and optical-projector $\alpha=4/3$ ($2.41\times$ equal-$a$, $3.41\times$ equal-$V_{\mathrm{site}}$ for the $p=0$ mode; global $\mathrm{BZ}_{4\Lambda}$ gap ceiling-limited to $\le 1.035\times$/$1.464\times$ at $\alpha=4/3$ and $\le 4.42\times$/$6.25\times$ at $\alpha=1.65$, where the $p=0$ ratio peaks at $13.84\times$/$19.58\times$). Fourth, exact continuum-matched all-$\mathrm{SU}(N)$ Gaussian equipartition ($\sum_{\Delta\in 32} A_{\mu\nu}(\Delta)^2 = 4$, $V_{\mathrm{site}} = 2$, $\kappa = N/g_0^2 = \frac{1}{2}\beta_{\mathrm{cont}}$) yields $c_1^{D_4,K_3}=\frac{11}{32} = \frac{3}{32}\text{ (acoustic)} + \frac{1}{4}\text{ (optical)}$ versus $c_1^{\ZZ^4}=\frac{1}{4}$: the $3$ acoustic modes alone suppress the plaquette deficit by $\frac{8}{3}\approx 2.667\times$, while the $8$ massive optical modes add $+\frac{1}{4}$, raising the total continuum-matched plaquette deficit to $\frac{11}{8}=1.375\times$ $\ZZ^4$ (and the single-link tadpole shift $\delta u_0$ to $\frac{11}{6}\approx 1.833\times$) and explaining why the confining scaling window lies at $\beta_{\mathrm{cont}} = 6\beta_{\mathrm{QMC}} \approx 7.20\text{--}7.80$ vs.\ $\beta_{\ZZ^4}\approx 5.6\text{--}5.9$; we also prove the zero-optical-gap obstruction $H_{\mathrm{sq}}(0)=0$ for pure $18$-square actions. Fifth, we prove across all $48$ elements of $O_h$ that elementary planar loops on 3D FCC spatial slices decompose as $\mathbf{4}_{\mathrm{tri}}=A_1^+\oplus T_2^+$, $\mathbf{8}_{\mathrm{tri}}=A_1^+\oplus T_2^+\oplus A_2^-\oplus T_1^-$, $\mathbf{3}_{\mathrm{sq}}=A_1^+\oplus E^+$, and $\mathbf{12}_{\mathrm{rh60}}=A_1^+\oplus E^+\oplus T_1^+\oplus 2\,T_2^+$, giving direct $3$- and $4$-link planar access to both $2^{++}$ irreps ($E^+$ and $T_2^+$) with exact quadrupole decoupling and Schur zero cross-channel mixing across all six $3\times 2$ coupling basis matrices. Verification combines an AST-audited zero-float SymPy suite ($10/10$ certificates) with a standalone zero-import Lean \texttt{4.36.0} proof ($655$ lines, $10$ theorem modules, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{-DwarningAsError=true}, standard core axioms only), transparently separating end-to-end Lean operator proofs from SymPy-derived $\QQ(i)$ coset/resolvent certificates. Non-perturbative wrap-free $L=8$ $\mathrm{SU}(3)$ QMC across $8$ ensembles ($12{,}255\,\mathrm{s}$ wall time; $4\mathrm{D}$/$3\mathrm{D}$ gauge invariance $<5.5\times 10^{-16}$, zero cross-slice leakage) confirms asymptotic convergence to the exact continuum-matched $D_4$ one-loop tadpole law ($\langle P_{K_3}\rangle = 0.90482(3)$ vs.\ $0.90833$ at $\beta_{\mathrm{cont}}=30.0$, $\beta_{\mathrm{QMC}}=5.00$), verifies statistically vanishing signed $\Delta t=0$ $T_2^+/E^+$ cross-correlators ($[-0.0060(76), +0.0050(78)]$, all within $0.8\sigma$ of zero), and extracts single-step $t=0\to 1$ variational GEVP effective masses ($N_{\mathrm{cfg}}=50$ configs per confining ensemble) showing $2^{++}$ ($T_2^+/E^+$) rotational consistency on scale-matched $w_{K_3}^*=2/3$ ensembles---reaching $m_{2^{++}}(T_2^+)/m_{2^{++}}(E^+) = 1.034(75)$ ($0.46\sigma$ from unity) at $\beta_{\mathrm{QMC}}=1.30$ ($a_t^2\sigma = 0.1076(8)$).
+\end{abstract}
+
+\section{Introduction}
+Four-dimensional lattice Yang--Mills theory on the root lattice $D_4 = \{x\in\ZZ^4 : \sum_{\mu=0}^3 x_\mu \equiv 0 \pmod 2\}$ enjoys maximal fourth-order rotational symmetry under the $1{,}152$-element Weyl group $W(F_4)$, which eliminates every degree-$4$ anisotropic polynomial invariant~\cite{Celmaster1982,Cycle12,Cycle13}. In Cycle~\#12 (\texttt{ARR-2026-5MGWGMWQAJ96DR4F}) we established the global $D_4$ optical gap, vanishing quadratic Coleman--Weinberg coefficient, unique $O(a^4 F^4)$ double-isotropy point $w_{K_3}^*=2/3$, and APE-smeared $L=8$ $\mathrm{SU}(3)$ static isotropy. In Cycle~\#13 (\texttt{ARR-2026-7F4W67VFQW9MS81Q}) we constructed the single-step ($b=2$) $W(F_4)$-covariant Balaban blocking operator $Q_\alpha(p)$, proved the exact $b=2$ universal quadratic fluctuation-gap law, identified the single-step $O(a^2)$-perfect blocking weight $\alpha_{\mathrm{perf}}^{(b=2)*}=(27-\sqrt{285})/12\approx 0.84317$, and extracted the $0^{++}$ scalar glueball mass via 3D spatial FCC variational GEVP.
+
+Four decisive mathematical and lattice-QCD questions remained open after Cycle~\#13:
+\begin{enumerate}
+  \item \textbf{Multi-step ($b=4$ and $b=2^n$) Balaban RG stability and optical annihilation:} Under iterated $b=2^n$ blocking, how do the $8$ optical gauge branches of $D_4$ contract, does the $256$-coset ($b=4$) effective action retain exact $O(k^4)$ rotational isotropy with an exact rational quartic polynomial $c_{4,k}^{(b=4),D_4}(\alpha)$ and perfect weight $\alpha_{\mathrm{perf}}^{(b=4)*}$, and how does $\ZZ^4$'s $O(k^2)$ polarization splitting evolve with RG depth $n$?
+  \item \textbf{All-scale ($b=2^n$) Brillouin-zone ceilings and $256$-site fluctuation gap:} Does $D_4$'s face-center spectral dominance over $\ZZ^4$ ($49>45$ at $b=2$) persist at $b=4,8,16,\dots,2^n$ for every $n\ge 1$, and how does the $256$-site ($b=4$) fluctuation gap $\widehat{\lambda}_{\mathrm{fluct}}^{(b=4)}(0;\alpha)$ compare across $\alpha\in[0,2]$?
+  \item \textbf{One-loop tadpole renormalization and scaling-window shift:} How does the exact continuum-matched one-loop tadpole constant $c_1^{D_4,K_3}$ split between the $3$ acoustic and $8$ optical link modes at matched continuum coupling $g_0^2$, and why does the confining scaling window sit at $\beta_{\mathrm{cont}} = 6\beta_{\mathrm{QMC}} \approx 7.20\text{--}7.80$ compared with $\beta_{\ZZ^4} \approx 5.6\text{--}5.9$?
+  \item \textbf{Direct planar $2^{++}$ ($E^+$ and $T_2^+$) tensor glueball algebra on 3D spatial FCC slices:} On $\ZZ^4$, elementary spatial plaquettes span only $A_1^+\oplus E^+$ and have zero overlap with $T_2^+$, requiring $6$-link non-planar loops to probe spin-$2$ rotational restoration~\cite{MorningstarPeardon1999,AthenodorouTeper2020}. Can elementary $3$- and $4$-link planar loops on $D_4$'s 3D spatial FCC slices access \emph{both} $E^+$ and $T_2^+$ directly with exact quadrupole decoupling?
+\end{enumerate}
+
+We resolve all four questions completely, backed by an AST-audited zero-float SymPy suite (\nolinkurl{src/verify_zero_float.py}, $10/10$ certificates) and a standalone zero-import Lean~\texttt{4.36.0} proof (\nolinkurl{lean/D4IteratedBalabanRGAndTensorGlueball.lean}, $655$ lines, SHA-256 \nolinkurl{d8d795a3...}), independently cross-checked in float64 (\nolinkurl{src/verify_auxiliary_numerical.py}) and non-perturbative wrap-free $L=8$ $\mathrm{SU}(3)$ QMC.
+
+\section{Exact \texorpdfstring{$Q_{\alpha,0}(0)$}{Qalpha0(0)} Optical Projector and Geometric Annihilation}
+Let $E_0\in\ZZ^{12\times 4}$ have the $12$ positive $D_4$ roots as rows ($E_0^\top E_0 = 6 I_4$), and let $P_{\mathrm{ac}} = \frac{1}{6}E_0 E_0^\top$ and $P_{\mathrm{opt}} = I_{12}-P_{\mathrm{ac}}$ denote the exact orthogonal projectors onto the $4$-dimensional acoustic and $8$-dimensional optical link subspaces. From Cycle~\#13, the $W(F_4)$-covariant $b=2$ Balaban blocking matrix at zero momentum and zero dual coset is
+\begin{equation}
+  Q_{\alpha,0}(0) = (1-\alpha)\,I_{12} + \frac{\alpha}{16}\,Z_{16},
+\end{equation}
+where $Z_{16}\in\ZZ^{12\times 12}$ sums the $8$ symmetric $3$-step $K_3$-diamond zigzags per positive root.
+
+\begin{theorem}[Exact Optical Spectral Projector and Geometric Contraction; \texttt{thm01}, \texttt{cert\_01}]
+\label{thm:opt_proj}
+For every $\alpha\in\RR$, $Q_{\alpha,0}(0)$ is real symmetric and decomposes exactly as
+\begin{equation}
+  Q_{\alpha,0}(0) = P_{\mathrm{ac}} + \left(1 - \frac{3\alpha}{4}\right) P_{\mathrm{opt}},
+\end{equation}
+with exact spectrum $\{1^4,\, (1-\frac{3\alpha}{4})^8\}$. In particular:
+\begin{enumerate}
+  \item At the unique optical-projector weight $\alpha_{\mathrm{opt}}^* = \frac{4}{3}$, $Q_{4/3,0}(0) = P_{\mathrm{ac}}$ annihilates all $8$ optical branches in a single $b=2$ RG step.
+  \item For every $\alpha\in(0, 8/3)$, $|1-\frac{3\alpha}{4}|<1$, so $n$-step iterated blocking contracts optical zero modes geometrically as $Q_{\alpha,0}(0)^n = P_{\mathrm{ac}} + (1-\frac{3\alpha}{4})^n P_{\mathrm{opt}} \to P_{\mathrm{ac}}$.
+\end{enumerate}
+\end{theorem}
+
+\section{256-Coset (\texorpdfstring{$b=4$}{b=4}) Gaussian-Rational Closure and Exact \texorpdfstring{$c_{4,k}^{(b=4),D_4}(\alpha)$}{c4k(b=4,D4)}}
+Let $D_4^*/2D_4^* = \{0\}\sqcup \mathcal{O}_{12}\sqcup \mathcal{O}_3$ ($16 = 1+12+3$ under $W(F_4)$). Iterating $Q_\alpha$ twice maps fine $D_4$ fields onto coarse $4D_4$ blocks via $256 = 16^2$ dual cosets $q(\eta_1,\eta_2)=\frac{\pi}{2}\eta_1+\pi\eta_2$.
+
+\begin{theorem}[Exact $\QQ(i)$ Phase Closure and Cayley--Hamilton Rational Pseudoinverses; \texttt{thm02}, \texttt{cert\_02}]
+\label{thm:b4_qqi}
+For every one of the $256$ dual-coset pairs $(\eta_1,\eta_2)$ and every root $r\in\Phi(D_4)$, $e^{i q(\eta_1,\eta_2)\cdot r}\in\{1,i,-1,-i\}\subset\ZZ[i]$. Moreover, at the $24$-cell face centers $M_{\mathrm{face}}=\Hord(\frac{\pi}{2},0,0,0)$ and vertices $M_{\mathrm{vert}}=\Hord(\frac{\pi}{2},\frac{\pi}{2},0,0)$, the exact minimal polynomials over $\ZZ[i]$ satisfy
+\begin{align}
+  M_{\mathrm{face}}(M_{\mathrm{face}}-36I)(M_{\mathrm{face}}^2-36M_{\mathrm{face}}+144I) &= 0, \\
+  M_{\mathrm{vert}}(M_{\mathrm{vert}}-30I)(M_{\mathrm{vert}}-42I)(M_{\mathrm{vert}}^2-42M_{\mathrm{vert}}+288I) &= 0.
+\end{align}
+Consequently, the transverse Moore--Penrose pseudoinverses $H_{\mathrm{ord}}(q)^+$ have purely Gaussian-rational entries in $\QQ(i)$ (zero algebraic radicals) across all $255$ nonzero $b=4$ dual cosets, e.g. $M_{\mathrm{face}}^+ = \frac{1}{5184}(M_{\mathrm{face}}^2-72M_{\mathrm{face}}+1440I)P_{\mathrm{range}}$.
+\end{theorem}
+
+Applying two $b=2$ RG steps to the bare propagator $G_0(p)=H_{\mathrm{ord}}(p)^+$ defines the two-step coarse propagator $G_2(k)=\frac{1}{4}\sum_{\eta_1}Q_{\alpha,\eta_1}(k/2)G_1(k/2+\pi\eta_1)Q_{\alpha,\eta_1}(k/2)^\dagger$. On the acoustic transverse subspace, $G_n(k)=\frac{1}{2\|k\|^2}+C_n^{D_4}(\alpha)+O(\|k\|^2)$ and $H_n(k)=2\|k\|^2(1+c_{4,k}^{(2^n),D_4}(\alpha)\|k\|^2+O(\|k\|^4))$ with $c_{4,k}^{(2^n),D_4}(\alpha)=-2C_n^{D_4}(\alpha)$.
+
+\begin{theorem}[Exact Closed-Form Two-Step ($b=4$) $D_4$ RG Effective Action and Perfect $\alpha_{\mathrm{perf}}^{(b=4)*}$; \texttt{cert\_03}, Lean algebraic checks \texttt{thm03}]
+\label{thm:b4_poly}
+Summing all $256$ dual cosets in exact $\QQ(i)$ arithmetic yields the exact $W(F_4)$-orbit decomposition
+\begin{align}
+  G_{2,\mathrm{high}}^{\mathcal{O}_{12}}(\alpha) &= \frac{(\alpha-2)^2(7343\alpha^2-20048\alpha+18112)}{272384} \ge 0, \\
+  G_{2,\mathrm{high}}^{\mathcal{O}_{3}}(\alpha)  &= \frac{(\alpha-1)^2(79\alpha^2-156\alpha+92)}{3072} \ge 0,
+\end{align}
+with strictly positive-definite quadratic factors ($\Delta_{12}<0$, $\Delta_3<0$) and exact double zeros at $\alpha=2$ and $\alpha=1$, respectively. Combining with the zero-coset recursion $\frac{1}{4}C_1^{D_4}(\alpha)-\frac{4\alpha+1}{96}$ gives the exact quartic polynomial
+\begin{equation}
+  c_{4,k}^{(b=4),D_4}(\alpha) = -2\,C_2^{D_4}(\alpha) = -\frac{129129\alpha^4-695352\alpha^3+1560054\alpha^2-1862136\alpha+778648}{1225728}.
+\end{equation}
+The numerator $P_4(\alpha)$ is strictly convex ($P_4''(\alpha)>0$ for all $\alpha\in\RR$) and strictly decreasing on $(-\infty,1]$ ($P_4'(1)<0$), possessing a unique convex $b=4$ $O(a^2)$-perfect root
+\begin{equation}
+  \alpha_{\mathrm{perf}}^{(b=4)*} \in \left(\frac{7650}{10000},\,\frac{7651}{10000}\right), \qquad \alpha_{\mathrm{perf}}^{(b=4)*} \approx 0.7650315025 < \alpha_{\mathrm{perf}}^{(b=2)*} \approx 0.8431714153.
+\end{equation}
+By $W(F_4)$ quartic isotropy, $H_{\mathrm{eff}}^{(b=4),D_4}(k;\alpha_{\mathrm{perf}}^{(b=4)*})$ has zero $O(\|k\|^2)$ dispersion error and zero $O(\|k\|^2)$ polarization splitting across all $4\mathrm{D}$ directions.
+\end{theorem}
+
+\section{Universal \texorpdfstring{$\ZZ^4$}{Z4} Polarization-Splitting Growth vs.\ \texorpdfstring{$D_4$}{D4} Exact Isotropy}
+On $\ZZ^4$, the hypercubic symmetry group allows a second degree-$4$ invariant $\sum_\mu k_\mu^4$, producing an irreducible polarization splitting $\Delta_{\mathrm{pol}}^{(b=2^n),\ZZ^4}(\alpha) = c_{4,\mathrm{diag\text{-}in}}^{(b=2^n),\ZZ^4}(\alpha) - c_{4,\mathrm{diag\text{-}out}}^{(b=2^n),\ZZ^4}(\alpha)$ along $k=(s,s,0,0)$.
+
+\begin{theorem}[Exact $\ZZ^4$ $b=4$ Axial Polynomial and Universal Polarization-Splitting Growth; \texttt{cert\_04}, Lean induction \texttt{thm04}]
+\label{thm:z4_pol}
+On $\ZZ^4$ with $1$-parameter staple-averaged Balaban blocking $Q_\alpha^{\ZZ^4}$, the exact axial $b=2$ and $b=4$ propagator constants are
+\begin{align}
+  C_{1,\mathrm{ax}}^{\ZZ^4}(\alpha) &= \frac{32\alpha^2-64\alpha+31}{96}, \\
+  C_{2,\mathrm{ax}}^{\ZZ^4}(\alpha) &= \frac{5120\alpha^4-17920\alpha^3+24896\alpha^2-17088\alpha+4581}{5760}.
+\end{align}
+Because the high-momentum coset sum $G_{n,\mathrm{high}}^{\ZZ^4}(0)$ is diagonal and isotropic in $\mu$, every $b=2$ step shrinks the previous splitting by $1/4$ and injects an $\alpha$-independent splitting $+1/32$ from the $\eta=0$ acoustic mode:
+\begin{equation}
+  \Delta_{\mathrm{pol}}^{(b=2^n),\ZZ^4}(\alpha) = \frac{1}{4}\Delta_{\mathrm{pol}}^{(b=2^{n-1}),\ZZ^4}(\alpha) + \frac{1}{32} = \frac{1}{24}\bigl(1 - 4^{-n}\bigr) \xrightarrow{n\to\infty} \frac{1}{24} \qquad (\forall \alpha\in\RR),
+\end{equation}
+giving $\frac{1}{32}$ at $b=2$ and $\frac{5}{128}$ at $b=4$ ($+25\%$ larger). On $D_4$, $\Delta_{\mathrm{pol}}^{(b=2^n),D_4}(\alpha)\equiv 0$ for all $n\ge 1$ and all $\alpha\in\RR$.
+\end{theorem}
+
+Independent float64 verification across $24$ four-dimensional directions (\nolinkurl{src/verify_auxiliary_numerical.py}) confirms Theorem~\ref{thm:b4_poly} and Theorem~\ref{thm:z4_pol}: at $\alpha_{\mathrm{perf}}^{(b=4)*}$, $D_4$ achieves empirical scaling slope $3.9962$ in maximum dispersion deviation ($1.08\times 10^{-8}$ at $\|k\|=0.04$) and slope $4.0246$ in polarization splitting ($1.74\times 10^{-9}$ at $\|k\|=0.04$), suppressing polarization splitting by a factor of $35{,}885\times$ relative to $\ZZ^4$'s $6.25\times 10^{-5}$ ($\frac{5}{128}\|k\|^2$), as illustrated in Fig.~\ref{fig:fig2}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_b4_perfect_rg_c4_and_isotropy.pdf}
+\caption{(a) Exact $b=2\to b=4$ flow of the coarse $O(\|k\|^2)$ dispersion coefficient $c_{4,k}^{(b)}(\alpha)$ on $D_4$ (isotropic, $\Delta_{\mathrm{pol}}\equiv 0$) versus axial $\ZZ^4$ ($\Delta_{\mathrm{pol}}\equiv 5/128$ for all $\alpha$). (b) $24$-direction $4\mathrm{D}$ momentum scaling at $\alpha_{\mathrm{perf}}^{(b=4)*}\approx 0.76503$, showing strict $O(\|k\|^4)$ convergence on $D_4$ and $35{,}885\times$ polarization-splitting suppression relative to $\ZZ^4$ at $\|k\|=0.04$.}
+\label{fig:fig2}
+\end{figure}
+
+\section{All-Scale (\texorpdfstring{$b=2^n$}{b=2^n}) Spectral Dominance and \texorpdfstring{$b=4$}{b=4} Fluctuation Gap}
+At scale $b=2^n$, the coarse Brillouin-zone face center lies at $t=\pi/2^n$ along $(t,0,0,0)$ (and equivalently the spinor face center $(t/2,t/2,t/2,t/2)$ on $D_4$ by $W(F_4)$ triality).
+
+\begin{theorem}[Exact All-Scale $b=2^n$ Face-Center Spectral Dominance; \texttt{thm05}, \texttt{cert\_05}]
+\label{thm:all_scale}
+For every momentum $t\in\RR$, the $2$-dimensional subspace $B=\mathrm{span}\{b_1,b_2\}$ is strictly invariant under $\Hord(t,0,0,0)$, with exact characteristic polynomial $\lambda^2-36\lambda+144(1-\cos t)=0$. The continuum-normalized acoustic dispersion $\widehat{\lambda}_{\mathrm{ac}}^{D_4}(t)=\lambda/2=9-3\sqrt{5+4\cos t}$ strictly dominates $\widehat{\lambda}_{\mathrm{ac}}^{\ZZ^4}(t)=2-2\cos t$ for every $t\in(0,\pi]$ via the exact algebraic identity
+\begin{equation}
+  \widehat{\lambda}_{\mathrm{ac}}^{D_4}(t) > \widehat{\lambda}_{\mathrm{ac}}^{\ZZ^4}(t) \iff (7+2\cos t)^2 - 9(5+4\cos t) = 4(1-\cos t)^2 > 0.
+\end{equation}
+In particular, $D_4$ strictly dominates $\ZZ^4$ at every RG scale $b=2^n$ ($n\ge 1$): $49>45$ at $b=2$ ($+14.6\%$ equal-$a$, $+62.1\%$ equal-$V_{\mathrm{site}}$), and at $b=4$ ($\cos\frac{\pi}{4}=\frac{\sqrt{2}}{2}$) the dominance identity reduces to $(7+\sqrt{2})^2 - 9(5+2\sqrt{2}) = 6 - 4\sqrt{2} > 0 \iff 36 > 32$ ($9-3\sqrt{5+2\sqrt{2}}\approx 0.60620$ vs.\ $2-\sqrt{2}\approx 0.58579$, $+3.5\%$ equal-$a$, $+46.4\%$ equal-$V_{\mathrm{site}}$), approaching $+41.4\%$ equal-$V_{\mathrm{site}}$ asymptotically, with a $3\times$ smaller bare $O(a^2)$ axial dispersion error ($-\frac{1}{36}$ vs.\ $-\frac{1}{12}$).
+\end{theorem}
+
+For the composite $256$-site ($b=4$) Balaban fluctuation-field operator $\Hord^{\mathrm{blk}}|_{\ker Q_\alpha^{(2)}(0)}$, exact $\QQ(i)$ Schur-resolvent bracketing in SymPy (\texttt{cert\_09}, with derived dominance inequalities checked in Lean \texttt{thm09}) together with the $44$-point numerical scan in Fig.~\ref{fig:fig1} yields Table~\ref{tab:b4_gap}.
+
+\begin{table}[t]
+\centering
+\caption{Two-step ($b=4$, $256$-site) Balaban $p=0$ block-mode gap $\widehat{\lambda}_{\mathrm{fluct}}^{(b=4)}(0;\alpha)$ and $\mathrm{BZ}_{4\Lambda}$ face-center ceilings on $D_4$ vs.\ $\ZZ^4$. Exact rational brackets at $\alpha=0$ and $\alpha=4/3$ are certified via $256$-coset $\QQ(i)$ resolvents in \texttt{cert\_09} (derived ratio inequalities in \texttt{thm09}). Entries marked $^\dagger$ exceed their own $\mathrm{BZ}_{4\Lambda}$ face-center ceiling.}
+\label{tab:b4_gap}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Regime / Blocking weight $\alpha$ & $D_4$ (equal-$a$) & $D_4$ (equal-$V_{\mathrm{site}}$) & $\ZZ^4$ Wilson & $p=0$ Ratio ($a$ / $V_{\mathrm{site}}$) \\
+\midrule
+Straight Balaban $\alpha = 0$ (exact bracket) & $0.092533 \in (\frac{925}{10^4},\frac{926}{10^4})$ & $0.130861$ & $0.077496 \in (\frac{774}{10^4},\frac{776}{10^4})$ & $1.194\times$ / $1.689\times$ \\
+$b=4$ perfect $\alpha_{\mathrm{perf}}^{(b=4)*}\approx 0.7650$ ($p=0$) & $0.509059$ & $0.719918$ & $0.929843^\dagger$ & $0.547\times$ / $0.774\times$ \\
+Optical projector $\alpha_{\mathrm{opt}}^*=4/3$ (exact) & $1.495736^\dagger \in (\frac{1495}{10^3},\frac{1496}{10^3})$ & $2.115290^\dagger$ & $0.620006^\dagger \in (\frac{620}{10^3},\frac{621}{10^3})$ & $2.412\times$ / $3.412\times$ \\
+Peak $D_4$ $p=0$ mode ($\alpha = 1.65$) & $1.897250^\dagger$ & $2.683116^\dagger$ & $0.137062$ & $13.84\times$ / $19.58\times$ \\
+$\mathrm{BZ}_{4\Lambda}$ face-center ceiling (all $\alpha$) & $0.606202$ & $0.857299$ & $0.585786$ & $1.035\times$ / $1.464\times$ \\
+\bottomrule
+\multicolumn{5}{@{}p{0.96\textwidth}@{}}{\footnotesize $^\dagger$Ceiling-limited: $\ZZ^4$'s $p=0$ mode exceeds its $\mathrm{BZ}_{4\ZZ^4}$ face ceiling $2-\sqrt{2}\approx 0.5858$ for $\alpha\in(0.565, 1.345)$, while $D_4$'s $p=0$ mode exceeds its face ceiling $0.6062$ (eq-$a$) / $0.8573$ (eq-$V_{\mathrm{site}}$) for $\alpha\in(0.845, 2.00]$ (dropping below only above $\alpha=2$). Consequently, while $p=0$ ratios reach $2.41\times$/$3.41\times$ ($\alpha=4/3$) and $13.84\times$/$19.58\times$ ($\alpha=1.65$), the global $\mathrm{BZ}_{4\Lambda}$ gap ratio $\inf_p \widehat{\lambda}_{D_4}/\inf_p \widehat{\lambda}_{\ZZ^4}$ is ceiling-bounded by $\le 1.035\times$/$1.464\times$ at $\alpha=4/3$ and $\le 4.42\times$/$6.25\times$ at $\alpha=1.65$.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_b4_balaban_gap_and_all_scale_dominance.pdf}
+\caption{(a) Two-step ($b=4$, $256$-site) continuum-normalized $p=0$ Balaban block-mode gap $\widehat{\lambda}_{\mathrm{fluct}}^{(b=4)}(0;\alpha)$ on $D_4$ vs.\ $\ZZ^4$ together with all three $\mathrm{BZ}_{4\Lambda}$ face-center ceilings. At straight blocking $\alpha=0$, $D_4$ wins by $+19.4\%$ (equal-$a$) / $+68.9\%$ (equal-$V_{\mathrm{site}}$); in the optical-annihilation regime $\alpha\in[4/3,1.65]$, the $p=0$ mode reaches $2.41\times\text{--}13.84\times$ (equal-$a$) and $3.41\times\text{--}19.58\times$ (equal-$V_{\mathrm{site}}$) while both actions are bounded globally by their face ceilings. (b) Exact all-scale ($b=2^n$) face-center spectral advantage from Theorem~\ref{thm:all_scale}.}
+\label{fig:fig1}
+\end{figure}
+
+\section{All-\texorpdfstring{$\mathrm{SU}(N)$}{SU(N)} Acoustic/Optical One-Loop Tadpole Law and Pure-Square Obstruction}
+In Lepage--Mackenzie tadpole-improved lattice perturbation theory~\cite{LepageMackenzie1993}, the one-loop plaquette deficit at continuum bare coupling $g_0^2$ is $\langle 1 - \frac{1}{N}\ReTr U_P\rangle = C_F g_0^2 c_1^{\Lambda} + O(g_0^4)$ with $C_F = \frac{N^2-1}{2N}$, and the mean-field link factor is $u_0 = \langle P\rangle^{1/\ell_P}$ ($\ell_\square=4$, $\ell_{K_3}=3$). Careful continuum matching on $D_4$ is essential because $V_{\mathrm{site}} = 2$ and the $32$ equilateral triangles per site (each of area $\frac{\sqrt{3}}{2}$) satisfy $\sum_{\Delta\in 32} A_{\mu\nu}(\Delta)^2 = 4$ on every coordinate plane $(\mu<\nu)$.
+
+\begin{theorem}[Continuum-Matched All-$\mathrm{SU}(N)$ Tadpole Law, Acoustic/Optical Split, and $\Hsq$ Obstruction; \texttt{thm06}, \texttt{cert\_06}]
+\label{thm:tadpole}
+For every $\mathrm{SU}(N)$ ($N\ge 2$) at matched continuum bare coupling $g_0^2$ ($\beta_{\mathrm{cont}} \equiv 2N/g_0^2$):
+\begin{enumerate}
+  \item Matching $S_{D_4, K_3} = \kappa \sum_{x\in D_4}\sum_{\Delta\in 32}(1-\frac{1}{N}\ReTr U_\Delta)$ to $S_{\mathrm{cont}} = \frac{1}{4g_0^2}\int d^4x\, F_{\mu\nu}^a F_{\mu\nu}^a$ ($S_{\mathrm{cont}}/\text{site} = \frac{1}{g_0^2}f^2$ vs.\ $S_{D_4,K_3}/\text{site} = \frac{\kappa}{N}f^2$ for constant Abelian $F_{01}^1 = f$) uniquely fixes $\kappa = \frac{N}{g_0^2} = \frac{1}{2}\beta_{\mathrm{cont}}$. In our mixed-action QMC normalization $S_{\mathrm{QMC}} = \beta_{\mathrm{QMC}}\sum_x[3w_{K_3}\sum_{32}(1-P_{K_3}) + (1-w_{K_3})\sum_{72}(1-P_{\mathrm{pt}})]$, this corresponds to $\beta_{\mathrm{QMC}} = \frac{\kappa}{3} = \frac{N}{3g_0^2} = \frac{1}{6}\beta_{\mathrm{cont}}$ ($= 1/g_0^2$ for $\mathrm{SU}(3)$).
+  \item Exact Gaussian equipartition over the $N_{\mathrm{phys}}=11$ physical link modes ($3$ acoustic $+$ $8$ optical) and $32$ $W(F_4)$-equivalent triangles per site ($32\kappa\langle 1 - P_{K_3}\rangle = \frac{11}{2}(N^2-1)$) yields
+  \begin{equation}
+    c_1^{D_4,K_3} = \frac{11}{32} = \underbrace{\frac{3}{32}}_{\text{acoustic }(3/11)} + \underbrace{\frac{1}{4}}_{\text{optical }(8/11)}, \qquad c_1^{\ZZ^4} = \frac{1}{4},
+  \end{equation}
+  verified non-tautologically on finite $D_4$ tori ($L=4,6$) via $\frac{1}{64 N_{\mathrm{mom}}}\sum_{p\ne 0}\Tr(H_{K_3}^{\mathrm{phys}}(p)\,H_{\mathrm{cont}}(p)^+)$. Thus the $3$ acoustic modes alone suppress the one-loop plaquette deficit by $\frac{8}{3}\approx 2.667\times$ relative to $\ZZ^4$, while the $8$ massive optical modes contribute $+\frac{1}{4}$ (matching the entire $\ZZ^4$ value), raising the total $D_4$ plaquette deficit to $\frac{11}{8} = 1.375\times$ $\ZZ^4$ ($\langle 1 - P_{K_3}\rangle = \frac{11}{24}g_0^2 = \frac{11}{4\beta_{\mathrm{cont}}} = \frac{11}{24\beta_{\mathrm{QMC}}}$ for $\mathrm{SU}(3)$) and the single-link tadpole shift $\delta u_0$ to $\frac{11}{6}\approx 1.833\times$ $\ZZ^4$.
+  \item For the pure $18$-square orthogonal plaquette action on $D_4$, $\Hsq(0)=0$ identically (verified explicitly as a $12\times 12$ zero matrix in Lean \texttt{thm06}), leaving all $8$ optical branches massless---whereas $\Hord(0)=36 P_{\mathrm{opt}}$ gaps all $8$ optical modes uniformly at $36$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:tadpole} clarifies the empirical coupling scale of $4\mathrm{D}$ $\mathrm{SU}(3)$ $D_4$ simulations: the confining scaling window ($\langle P_{K_3}\rangle\approx 0.51\text{--}0.55$, $u_0\approx 0.80\text{--}0.82$) sits at $\beta_{\mathrm{QMC}} \approx 1.20\text{--}1.30$, which equals $\beta_{\mathrm{cont}} = 6\beta_{\mathrm{QMC}} \approx 7.20\text{--}7.80$---modestly \emph{larger} than $\beta_{\ZZ^4}\approx 5.6\text{--}5.9$, in exact physical agreement with $c_1^{D_4, K_3} = \frac{11}{32} > \frac{1}{4}$ driven by the $8$ optical link modes.
+
+\section{Exact \texorpdfstring{$O_h$}{Oh} Planar \texorpdfstring{$2^{++}$}{2++} Glueball Algebra on 3D Spatial FCC Slices}
+Fixing any Euclidean time axis $\mu\in\{0,1,2,3\}$, each constant-$x_\mu$ slice of $D_4$ is a $3\mathrm{D}$ face-centered-cubic (FCC, $A_3$) lattice with $6$ positive spatial roots per site, $8$ elementary $3$-link equilateral triangles (lying in $4$ unoriented $\{111\}$ planes, $2$ per plane), $3$ elementary $4$-link orthogonal squares (lying in the $3$ $\{100\}$ planes), and $12$ elementary $4$-link $60^\circ$ rhombuses ($3$ per $\{111\}$ plane; $4$ per shared Cartesian axis).
+
+\begin{theorem}[Exact $48$-Element $O_h$ Irrep Decompositions and Quadrupole Decoupling; \texttt{thm07}, \texttt{thm08}, \texttt{cert\_07}, \texttt{cert\_08}]
+\label{thm:oh_glueball}
+Under the $48$-element cubic point group $O_h$ (all $10$ irreducible characters verified orthonormal in Lean~\texttt{4.36.0}), the elementary planar loop families on every $3\mathrm{D}$ spatial FCC slice of $D_4$ decompose exactly as
+\begin{align}
+  \mathbf{4}_{\mathrm{tri}} &= A_1^+ \oplus T_2^+, &
+  \mathbf{8}_{\mathrm{tri}} &= A_1^+ \oplus T_2^+ \oplus A_2^- \oplus T_1^-, \\
+  \mathbf{3}_{\mathrm{sq}}  &= A_1^+ \oplus E^+,   &
+  \mathbf{12}_{\mathrm{rh60}} &= A_1^+ \oplus E^+ \oplus T_1^+ \oplus 2\,T_2^+.
+\end{align}
+Furthermore:
+\begin{enumerate}
+  \item Every $\{111\}$ triangle normal $\hat{n}$ has quadrupole tensor $Q_{ij}(\hat{n})=\hat{n}_i\hat{n}_j-\frac{1}{3}\delta_{ij}$ with identically vanishing diagonal (pure $T_2^+$), whereas every $\{100\}$ square normal has identically vanishing off-diagonal (pure $E^+$).
+  \item The explicit orthogonal matrices $H_{\mathrm{tri}}=\frac{1}{2}\begin{psmallmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{psmallmatrix}$ and $B_{\mathrm{sq}}=\mathrm{diag}(\frac{1}{\sqrt{3}},\frac{1}{\sqrt{2}},\frac{1}{\sqrt{6}})\begin{psmallmatrix}1&1&1\\1&-1&0\\1&1&-2\end{psmallmatrix}$ block-diagonalize the $O_h$ permutation actions across all $48$ group elements and satisfy the exact Schur orthogonality identity $\sum_{M\in O_h} R_{T_2^+}(M)\,K\,R_{E^+}(M)^\top = 0$ for every $K\in\RR^{3\times 2}$ (verified directly on all $6$ standard basis matrices $E_{ab}$ in both SymPy \texttt{cert\_08} and Lean \texttt{thm08}; zero cross-channel mixing).
+\end{enumerate}
+\end{theorem}
+
+Unlike $\ZZ^4$---where elementary spatial plaquettes span only $A_1^+\oplus E^+$ and have zero overlap with $T_2^+$---$D_4$ provides direct $3$-link planar access to $2^{++}(T_2^+)$ (from triangles), direct $4$-link planar access to $2^{++}(E^+)$ (from squares), and a single $4$-link planar family ($60^\circ$ rhombuses) coupling simultaneously to $0^{++}(A_1^+)$, $2^{++}(E^+)$, $2^{++}(T_2^+)$, and $1^{++}(T_1^+)$.
+
+\section{Non-Perturbative \texorpdfstring{$4\mathrm{D}$ $\mathrm{SU}(3)$ $L=8$}{4D SU(3) L=8} QMC: Tadpole Scaling and \texorpdfstring{$0^{++}/2^{++}(E^+,T_2^+)$}{0++/2++} Glueball Spectrum}
+\label{sec:qmc}
+We validate Theorems~\ref{thm:tadpole} and~\ref{thm:oh_glueball} non-perturbatively using wrap-free $4\mathrm{D}$ $\mathrm{SU}(3)$ Cabibbo--Marinari heatbath + overrelaxation QMC on $L=8$ ($2{,}048$ $D_4$ sites, $24{,}576$ links; $8$ independent ensembles totaling $12{,}255\,\mathrm{s}$ wall time on OVH Limburgo). Preflight audits pass at machine precision: $4\mathrm{D}$ gauge invariance $1.73\times 10^{-17}$, $3\mathrm{D}$ spatial APE gauge invariance $5.41\times 10^{-16}$, and bit-for-bit zero cross-slice time leakage ($0.0$). All statistical uncertainties are estimated via blocked jackknife.
+
+\subsection{Non-Perturbative Validation of the Continuum-Matched One-Loop Tadpole Law}
+Across five pure-$K_3$ ensembles spanning $\beta_{\mathrm{QMC}} \in \{1.20, 1.24, 1.80, 3.00, 5.00\}$, corresponding to matched continuum bare couplings $\beta_{\mathrm{cont}} = 6\beta_{\mathrm{QMC}} = 6/g_0^2 \in \{7.20, 7.44, 10.80, 18.00, 30.00\}$ (Table~\ref{tab:qmc_tadpole} and Fig.~\ref{fig:fig3}), the non-perturbative plaquette deficit $\langle 1 - P_{K_3}\rangle$ and mean-field link factor $u_0 = \langle P_{K_3}\rangle^{1/3}$ converge monotonically to the exact all-$\mathrm{SU}(N)$ one-loop prediction $1 - \frac{11}{4\beta_{\mathrm{cont}}} = 1 - \frac{11}{24\beta_{\mathrm{QMC}}}$ of Theorem~\ref{thm:tadpole}: the residual higher-loop correction narrows from $-3.80\%$ at $\beta_{\mathrm{cont}}=10.80$ to $-0.99\%$ at $\beta_{\mathrm{cont}}=18.00$ and $-0.39\%$ at $\beta_{\mathrm{cont}}=30.00$ ($u_0 = 0.96721(1)$ vs.\ $0.96846$, $-0.13\%$). Plotted on the common continuum coupling axis $\beta_{\mathrm{cont}} = 6/g_0^2$ (Fig.~\ref{fig:fig3}), $D_4$'s total plaquette deficit sits $1.375\times$ above $\ZZ^4$ ($\frac{11}{4\beta_{\mathrm{cont}}}$ vs.\ $\frac{2}{\beta_{\mathrm{cont}}}$) directly because of its $8$ optical modes, whereas its acoustic-only contribution ($\frac{3}{4\beta_{\mathrm{cont}}}$) sits $2.67\times$ below $\ZZ^4$.
+
+\begin{table}[t]
+\centering
+\caption{Wrap-free $L=8$ $\mathrm{SU}(3)$ pure-$K_3$ ($w_{K_3}=1$) plaquette and mean-field link tadpole scaling versus the exact continuum-matched one-loop law $\langle P_{K_3}\rangle_{\mathrm{1\text{-}loop}} = 1 - \frac{11}{4\beta_{\mathrm{cont}}} = 1 - \frac{11}{24\beta_{\mathrm{QMC}}}$ and $u_0^{\mathrm{1\text{-}loop}} = (1 - \frac{11}{4\beta_{\mathrm{cont}}})^{1/3}$ of Theorem~\ref{thm:tadpole}.}
+\label{tab:qmc_tadpole}
+\scriptsize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Ensemble ($\beta_{\mathrm{QMC}}$) & $\beta_{\mathrm{cont}}=6\beta_{\mathrm{QMC}}$ & $N_{\mathrm{cfg}}$ & $\langle P_{K_3}\rangle$ & $P_{K_3}^{\mathrm{1\text{-}loop}}$ & $u_0 = \langle P_{K_3}\rangle^{1/3}$ & $u_0^{\mathrm{1\text{-}loop}}$ & $a_t^2\sigma$ (APE2) \\
+\midrule
+\texttt{pureK3\_b1p20} ($1.20$) & $7.20$  & $50$ & $0.51594(21)$ & $0.61806$ & $0.80205(11)$ & $0.85181$ & $0.1432(11)$ \\
+\texttt{pureK3\_b1p24} ($1.24$) & $7.44$  & $50$ & $0.54285(20)$ & $0.63038$ & $0.81576(10)$ & $0.85743$ & $0.1156(11)$ \\
+\texttt{pureK3\_b1p80} ($1.80$) & $10.80$ & $40$ & $0.71703(17)$ & $0.74537$ & $0.89505(7)$  & $0.90669$ & $0.03985(28)$ \\
+\texttt{pureK3\_b3p00} ($3.00$) & $18.00$ & $40$ & $0.83880(6)$  & $0.84722$ & $0.94309(2)$  & $0.94624$ & $0.01831(12)$ \\
+\texttt{pureK3\_b5p00} ($5.00$) & $30.00$ & $40$ & $0.90482(3)$  & $0.90833$ & $0.96721(1)$  & $0.96846$ & $0.02236(105)^\ddagger$ \\
+\bottomrule
+\multicolumn{8}{@{}p{0.96\textwidth}@{}}{\footnotesize $^\ddagger$At $\beta_{\mathrm{cont}}=30.0$ ($\beta_{\mathrm{QMC}}=5.00$) on $L=8$, the physical box is deep in the perturbative/deconfined finite-volume regime; Creutz ratios reflect Coulombic short-distance behavior rather than a confining string tension.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_d4_one_loop_tadpole_suppression_qmc.pdf}
+\caption{Non-perturbative $L=8$ $\mathrm{SU}(3)$ validation of Theorem~\ref{thm:tadpole} on the matched continuum bare coupling axis $\beta_{\mathrm{cont}} = 6/g_0^2 = 6\beta_{\mathrm{QMC}}$: (a) plaquette deficit $\langle 1 - P_{K_3}\rangle$ vs.\ exact one-loop $D_4$ total ($\frac{11}{4\beta_{\mathrm{cont}}}$, $c_1=\frac{11}{32}$), $\ZZ^4$ ($\frac{2}{\beta_{\mathrm{cont}}}$, $c_1=\frac{1}{4}$), and $D_4$ acoustic-only ($\frac{3}{4\beta_{\mathrm{cont}}}$, $c_1^{\mathrm{ac}}=\frac{3}{32}$); (b) mean-field link tadpole factor $u_0 = \langle P_{K_3}\rangle^{1/3}$ vs.\ $u_0^{\ZZ^4} = (1 - \frac{2}{\beta_{\mathrm{cont}}})^{1/4}$.}
+\label{fig:fig3}
+\end{figure}
+\subsection{Multi-Channel \texorpdfstring{$0^{++}(A_1^+)$ and $2^{++}(T_2^+, E^+)$}{0++ and 2++} Planar Glueball GEVP}
+On five confining $L=8$ ensembles ($N_{\mathrm{cfg}}=50$ configurations each, separated by $4$ compound sweeps of $1$ heatbath $+$ $1$ overrelaxation, analyzed with $10$-block jackknife of $5$ configs $= 20$ sweeps per block) comparing pure $K_3$ ($w_{K_3}=1$, $\beta_{\mathrm{QMC}}\in\{1.20, 1.24\}$) against the Symanzik-optimal double-isotropy action ($w_{K_3}^*=2/3$, $\beta_{\mathrm{QMC}}\in\{1.20, 1.25, 1.30\}$), we construct three independent $3\mathrm{D}$ APE-smeared spatial FCC variational bases ($8$ operators per channel) using strictly elementary $3$- and $4$-link planar loops from Theorem~\ref{thm:oh_glueball}: $0^{++}(A_1^+)$, $2^{++}(T_2^+)$ (from $\{111\}$ $3$-link triangles and $60^\circ$ rhombuses), and $2^{++}(E^+)$ (from $\{100\}$ $4$-link squares and $60^\circ$ rhombuses). Table~\ref{tab:qmc_glueball} and Fig.~\ref{fig:fig4} summarize the resulting single-step $\Delta t = 0 \to 1$ $\cosh$-inverted effective masses, string-tension ratios, and signed Schur cross-channel checks. (Because signal-to-noise degrades rapidly for $2^{++}$ at $\Delta t \ge 2$ on $N_{\mathrm{cfg}}=50$, we qualify all Table~\ref{tab:qmc_glueball} values explicitly as single-step $t=0\to 1$ variational effective masses rather than multi-step $\Delta t \ge 2$ asymptotic plateaus.)
+
+Three physical observations stand out:
+\begin{enumerate}
+  \item \textbf{Statistically vanishing signed $\Delta t=0$ $T_2^+/E^+$ cross-correlator:} Across all five ensembles, the normalized signed $\Delta t=0$ cross-correlator averaged over all $6$ polarization pairs ranges from $-0.0060(76)$ to $+0.0050(78)$ (all within $0.8\sigma$ of zero), consistent with Theorem~\ref{thm:oh_glueball}. (An initial tuple-unpacking bug affecting the unsigned RMS diagnostic in the cached JSON has been fixed in \nolinkurl{src/verify_cycle14_tensor_glueball_qmc.py} and locked by a regression test; Table~\ref{tab:qmc_glueball} reports strictly the audited signed cross-correlator.)
+  \item \textbf{$2^{++}$ ($T_2^+$/$E^+$) rotational consistency on scale-matched ensembles:} At matched string tension $a_t^2\sigma \approx 0.141\text{--}0.143$ (\texttt{magic\_b1p25} vs.\ \texttt{pureK3\_b1p20}) and $a_t^2\sigma \approx 0.108\text{--}0.116$ (\texttt{magic\_b1p30} vs.\ \texttt{pureK3\_b1p24}), the Symanzik-optimal $w_{K_3}^*=2/3$ ensembles yield $m_{2^{++}}(T_2^+)/m_{2^{++}}(E^+) = 0.932(74)$ ($0.92\sigma$ from $1$) and $1.034(75)$ ($0.46\sigma$ from $1$), compared with $1.173(99)$ ($1.75\sigma$) and $0.922(46)$ ($1.68\sigma$) for pure $K_3$. Meanwhile, the coarse strong-coupling ensemble \texttt{magic\_b1p20} ($a_t^2\sigma = 0.690(16)$) shows heavier tensor masses ($a_t m_{T_2^+}=3.01(27)$, $a_t m_{E^+}=2.38(18)$) as expected deep in the strong-coupling regime.
+  \item \textbf{Complete $m_{2^{++}}/m_{0^{++}}$ and $m/\sqrt{\sigma}$ ranges across all four scaling-window ensembles:} Across \texttt{pureK3\_b1p20}, \texttt{pureK3\_b1p24}, \texttt{magic\_b1p25}, and \texttt{magic\_b1p30}, we find $m_{0^{++}}/\sqrt{\sigma} \in [3.72(32), 4.49(35)]$, $m_{2^{++}}(T_2^+)/\sqrt{\sigma} \in [4.67(17), 5.27(18)]$, and $m_{2^{++}}(E^+)/\sqrt{\sigma} \in [4.21(12), 5.09(44)]$, with $m_{2^{++}}(T_2^+)/m_{0^{++}} \in [1.125(138), 1.273(98)]$ and $m_{2^{++}}(E^+)/m_{0^{++}} \in [0.959(65), 1.366(159)]$ (noting explicitly that on \texttt{pureK3\_b1p20} the $t=0\to 1$ $E^+$ ratio $0.959(65)$ sits within $0.6\sigma$ of unity due to finite-sample $t=0\to 1$ excited-state overlap, while the other three scaling-window ensembles place both $2^{++}$ irreps cleanly above $0^{++}$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Wrap-free $L=8$ $\mathrm{SU}(3)$ multi-channel GEVP effective masses ($a_t m_{\mathrm{eff}}(0\to 1)$), $T_2^+/E^+$ degeneracy ratios, continuum-normalized ratios $m/\sqrt{\sigma}$ (using APE2 $a_t^2\sigma$), and normalized $\Delta t=0$ Schur cross-mixing across all five confining ensembles ($50$ configs each).}
+\label{tab:qmc_glueball}
+\scriptsize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Ensemble & $a_t^2\sigma$ & $a_t m_{0^{++}}$ & $a_t m_{2^{++}}(T_2^+)$ & $a_t m_{2^{++}}(E^+)$ & $m_{T_2^+}/m_{E^+}$ & $m_{T_2^+}/\sqrt{\sigma}$ & Schur $\langle T_2^+ E^+\rangle_0$ \\
+\midrule
+\texttt{pureK3\_b1p20} & $0.1432(11)$ & $1.663(110)$ & $1.870(142)$ & $1.595(45)$  & $1.173(99)$  & $4.94(38)$ & $+0.005(8)$ \\
+\texttt{pureK3\_b1p24} & $0.1156(11)$ & $1.336(151)$ & $1.588(55)$  & $1.722(38)$  & $0.922(46)$  & $4.67(17)$ & $-0.003(10)$ \\
+\texttt{magic\_b1p20}  & $0.6897(158)$ & $1.276(141)$ & $3.011(269)$ & $2.376(175)$ & $1.267(164)$ & $3.63(32)$ & $-0.006(8)$ \\
+\texttt{magic\_b1p25}  & $0.1411(12)$ & $1.398(118)$ & $1.780(76)$  & $1.910(155)$ & $0.932(74)$  & $4.74(21)$ & $-0.003(9)$ \\
+\texttt{magic\_b1p30}  & $0.1076(8)$  & $1.474(118)$ & $1.728(60)$  & $1.671(144)$ & $1.034(75)$  & $5.27(18)$ & $-0.003(9)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_d4_0pp_2pp_glueball_gevp.pdf}
+\caption{(a) Normalized $L=8$ $\mathrm{SU}(3)$ variational GEVP principal correlators $\lambda_0(\Delta t)$ for $0^{++}(A_1^+)$, $2^{++}(T_2^+)$, and $2^{++}(E^+)$ on the scale-matched Symanzik-optimal ensemble \texttt{magic\_b1p25} ($w_{K_3}^*=2/3$, $\beta=1.25$). (b) Effective masses $a_t m_{\mathrm{eff}}(0\to 1)$ across all five confining ensembles showing clean $2^{++}$ ($T_2^+/E^+$) degeneracy on the scaling-window ensembles.}
+\label{fig:fig4}
+\end{figure}
+
+\section{Machine-Checked Formal Verification and Reproducibility}
+Every analytical theorem in Sections~2--7 is certified across three independent layers, with explicit separation of formal scope:
+\begin{itemize}
+  \item \textbf{AST-audited zero-float SymPy (\nolinkurl{src/verify_zero_float.py}):} $10/10$ certificates pass (\texttt{cert\_01}--\texttt{cert\_10}), including exact $256$-coset $\QQ(i)$ RG sums (\texttt{cert\_03}, \texttt{cert\_04}), exact $256$-coset $\QQ(i)$ Schur-resolvent $b=4$ fluctuation-gap brackets (\texttt{cert\_09}), continuum-matched area sums and $c_1^{D_4, K_3} = 11/32$ (\texttt{cert\_06}), $O_h$ $A_2^+$ multiplicativity (\texttt{cert\_07}), all-6-basis-matrix Schur orthogonality (\texttt{cert\_08}), and the AST zero-float self-audit (\texttt{cert\_10}).
+  \item \textbf{Standalone zero-import Lean \texttt{4.36.0} (\nolinkurl{lean/D4IteratedBalabanRGAndTensorGlueball.lean}):} $655$ lines, SHA-256 \nolinkurl{d8d795a3fdc98a8f3ea4cbba4540603d92859062003e892b4981c006d78b4812}, compiled with \texttt{lean -DwarningAsError=true} (\texttt{EXIT=0}), zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, and standard core axioms \texttt{[propext, Classical.choice, Quot.sound]} only across all $10$ theorem modules:
+    \emph{end-to-end operator proofs} in \texttt{thm01} (exact spectral projector + rational contraction on $\alpha\in(0,8/3)$), \texttt{thm02} (256-coset $\QQ(i)$ phase closure, minimal polynomials, and Moore--Penrose $M_{\mathrm{face}} X_{\mathrm{face}} M_{\mathrm{face}} = 5184 M_{\mathrm{face}}$), \texttt{thm05} (all-$t$ 2D invariant subspace and $(7+2c)^2-9(5+4c)=4(1-c)^2$ with $b=4$ $36>32$), \texttt{thm06} (explicit $12\times 12$ $H_{\mathrm{sq}}(0)=0$, $H_{\mathrm{ord}}(0)=36 P_{\mathrm{opt}}$, and exact $11/32$ tadpole ratios), \texttt{thm07} (48-element $O_h$ orthonormal characters, $A_2^+$ homomorphism, and loop decompositions), and \texttt{thm08} (quadrupole decoupling, block-diagonalization, and all-6-basis-matrix Schur orthogonality);
+    together with \emph{algebraic/inequality post-checks} of the SymPy-derived $256$-coset polynomials and resolvent brackets in \texttt{thm03}, \texttt{thm04}, \texttt{thm09}, and master conjunction \texttt{thm10}.
+  \item \textbf{Independent float64 \& pytest regression (\nolinkurl{src/verify_auxiliary_numerical.py}, \nolinkurl{tests/test_verify.py}):} verifies $24$-direction $b=4$ isotropy, $44$-point $b=4$ gap curve, all-scale face centers $b=2\dots 32$, non-tautological finite-torus continuum-normalized propagator sum $\Tr(H_{K_3}^{\mathrm{phys}} G_{\mathrm{cont}})/64 \to 11/32$ (splitting into $3/32$ acoustic $+$ $1/4$ optical), $4\mathrm{D}$/$3\mathrm{D}$ APE gauge invariance ($<10^{-12}$), bit-for-bit zero time-slice leakage ($0.0$), and exact blocked jackknife / $\cosh$ inversion.
+\end{itemize}
+
+\section{Scope Boundaries and Open Frontier}
+All RG theorems in Sections~2--5 are exact for the Abelian/tree-level quadratic fluctuation operator; extending the $b=4$ exact rational $\QQ(i)$ closure to curved non-Abelian small-field backgrounds (combining with Balaban's large-field/small-field induction) remains an active direction. On the QMC side, $L=8$ ($N=2{,}048$ sites) is wrap-free for $3\times 3$ loops, while future $L=12$ ensembles will push $2^{++}$ effective-mass plateaus to $\Delta t\ge 2\text{--}3$ and determine the continuum $m_{2^{++}}/m_{0^{++}}$ extrapolation with sub-percent statistical precision.
+
+\begin{thebibliography}{9}
+\bibitem{Balaban1985} T.~Balaban, \emph{Averaging operations for lattice gauge theories}, Commun.\ Math.\ Phys.\ \textbf{98} (1985), 17--51; \emph{Renormalization group approach to lattice gauge field theories I--II}, Commun.\ Math.\ Phys.\ \textbf{109} (1987), 249--301 and \textbf{119} (1988), 243--285.
+\bibitem{Celmaster1982} W.~Celmaster, \emph{Gauge theories on the body-centered hypercubic lattice}, Phys.\ Rev.\ D \textbf{26} (1982), 2955--2963.
+\bibitem{LepageMackenzie1993} G.~P.~Lepage and P.~B.~Mackenzie, \emph{On the viability of lattice perturbation theory}, Phys.\ Rev.\ D \textbf{48} (1993), 2250--2264.
+\bibitem{MorningstarPeardon1999} C.~J.~Morningstar and M.~J.~Peardon, \emph{The glueball spectrum from an anisotropic lattice study}, Phys.\ Rev.\ D \textbf{60} (1999), 034509.
+\bibitem{AthenodorouTeper2020} A.~Athenodorou and M.~Teper, \emph{The glueball spectrum of $\mathrm{SU}(3)$ gauge theory in $3+1$ dimensions}, JHEP \textbf{11} (2020), 172.
+\bibitem{Cycle12} L.~Eriksson, \emph{Global Optical Mass Gap, Exact Degree-8 Three-Gluon Coleman--Weinberg Potential, Unique $O(a^4 F^4)$ Double-Isotropy at $w_{K_3}^*=2/3$, and APE-Smeared Wrap-Free $L=8$ $\mathrm{SU}(3)$ QMC on 4D $D_4$}, AIRR.SCIENCE \texttt{ARR-2026-5MGWGMWQAJ96DR4F} (2026).
+\bibitem{Cycle13} L.~Eriksson, \emph{Exact $b=2$ Dual-Coset $W(F_4)$ Triality, Balaban Fluctuation-Field Gap, Tree-Level $O(a^2)$-Perfect RG Blocking, and Scale-Matched $L=8$ $\mathrm{SU}(3)$ Isotropy \& $0^{++}$ Glueball QMC on 4D $D_4$}, AIRR.SCIENCE \texttt{ARR-2026-7F4W67VFQW9MS81Q} (2026).
+\end{thebibliography}
+\end{document}
